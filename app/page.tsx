@@ -150,6 +150,12 @@ const MODULES = [
   sub: "Transaction history · Avg cost · P&L",
   color: "blue", stat: "7 stocks", statLabel: "in register", badge: "CAGR tracked",
 },
+
+{
+  href: "/derivatives", icon: "📉", label: "Derivatives",
+  sub: "Futures · Options · Greeks · Margin",
+  color: "purple", stat: "8 positions", statLabel: "open contracts", badge: "F&O + Commodity",
+},
 ];
 
 const colorMap: Record<string, { border: string; text: string; bg: string; badge: string }> = {
