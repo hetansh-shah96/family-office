@@ -6,6 +6,7 @@ export interface StockSuggestion {
   marketCap: "Large Cap" | "Mid Cap" | "Small Cap" | "ETF" | "US" | "Other";
 }
 
+
 export const NSE_STOCKS: StockSuggestion[] = [
   { name: "Adani Enterprises", ticker: "ADANIENT", exchange: "NSE", sector: "Diversified", marketCap: "Large Cap" },
   { name: "Adani Ports & SEZ", ticker: "ADANIPORTS", exchange: "NSE", sector: "Infrastructure", marketCap: "Large Cap" },
@@ -124,7 +125,7 @@ export const NSE_STOCKS: StockSuggestion[] = [
   { name: "Nvidia", ticker: "NVDA", exchange: "NASDAQ", sector: "Technology", marketCap: "US" },
   { name: "Tesla", ticker: "TSLA", exchange: "NASDAQ", sector: "Automobile", marketCap: "US" },
   { name: "Visa", ticker: "V", exchange: "NYSE", sector: "Banking & Finance", marketCap: "US" },
-].sort((a, b) => a.name.localeCompare(b.name));
+];
 
 export function searchStocks(query: string, limit = 8): StockSuggestion[] {
   if (!query || query.length < 1) return [];
