@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("member")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Asset {
+  id                      String   @id @default(cuid())
+  name                    String
+  type                    String
+  entity                  String
+  currency                String   @default("INR")
+  valueInOriginalCurrency Float
+  quantity                Float?
+  currentPrice            Float?
+  couponRate              Float?
+  maturityDate            String?
+  faceValue               Float?
+  creditRating            String?
+  isTaxFree               Boolean  @default(false)
+  totalCommitment         Float?
+  capitalCalled           Float?
+  irr                     Float?
+  moic                    Float?
+  notes                   String?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+  taxLots                 TaxLot[]
+}
+
+model TaxLot {
+  id         String   @id @default(cuid())
+  assetId    String?
+  asset      Asset?   @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  assetName  String
+  assetType  String
+  entity     String
+  purchaseDate String
+  purchasePrice Float
+  currentPrice  Float
+  quantity      Float
+  currency      String  @default("INR")
+  isTaxFree     Boolean @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ComplianceItem {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  dueDate     String
+  status      String   @default("pending")
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model FamilyMember {
+  id        String   @id @default(cuid())
+  name      String
+  relation  String
+  email     String?
+  phone     String?
+  role      String   @default("member")
+  lrsUsed   Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Document {
+  id         String    @id @default(cuid())
+  name       String
+  category   String
+  size       String?
+  expiryDate String?
+  status     String    @default("valid")
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model JournalEntry {
+  id             String        @id @default(cuid())
+  date           String
+  description    String
+  entity         String
+  reference      String?
+  isIntercompany Boolean       @default(false)
+  tags           String[]
+  lines          JournalLine[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model JournalLine {
+  id             String       @id @default(cuid())
+  journalEntryId String
+  journalEntry   JournalEntry @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  accountCode    String
+  accountName    String
+  debit          Float        @default(0)
+  credit         Float        @default(0)
+}
+
+model Sale {
+  id            String   @id @default(cuid())
+  assetName     String
+  assetType     String
+  entity        String
+  saleDate      String
+  salePrice     Float
+  quantity      Float
+  purchaseDate  String
+  purchasePrice Float
+  gainType      String
+  gain          Float
+  taxRate       Float
+  taxPayable    Float
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Bill {
+  id                 String   @id @default(cuid())
+  description        String
+  vendor             String
+  category           String
+  entity             String
+  amount             Float
+  currency           String   @default("INR")
+  dueDate            String
+  status             String   @default("pending")
+  type               String   @default("one-time")
+  recurringFrequency String?
+  approvedBy         String?
+  paidOn             String?
+  notes              String?
+  tags               String[]
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  description String
+  category    String
+  entity      String
+  amount      Float
+  currency    String   @default("INR")
+  date        String
+  vendor      String
+  paymentMode String
+  notes       String?
+  tags        String[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Deal {
+  id               String   @id @default(cuid())
+  name             String
+  company          String
+  type             String
+  sector           String
+  entity           String
+  stage            String
+  priority         String   @default("medium")
+  ticketSize       Float
+  currency         String   @default("INR")
+  expectedReturn   Float?
+  leadContact      String?
+  sourcedFrom      String?
+  description      String?
+  keyRisks         String?
+  targetCloseDate  String?
+  coInvestors      String[]
+  isFavourite      Boolean  @default(false)
+  tags             String[]
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
