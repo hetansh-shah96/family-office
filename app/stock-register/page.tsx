@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import StockSearch from "../lib/StockSearch";
 
 const ENTITIES = [
   { id: "individual", name: "Rajesh Shah (Individual)" },
@@ -416,9 +417,20 @@ export default function StockRegisterPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
                 <label className="text-gray-400 text-xs block mb-1">Stock Name *</label>
-                <input className="w-full bg-gray-800 rounded-lg px-3 py-2 text-white text-sm border border-gray-700 focus:outline-none focus:border-blue-500"
-                  placeholder="Reliance Industries"
-                  value={stockForm.name} onChange={e => setStockForm({ ...stockForm, name: e.target.value })} />
+                <StockSearch
+  value={stockForm.name}
+  onChange={(name, stock) => setStockForm({
+    ...stockForm,
+    name,
+    ...(stock ? {
+      ticker: stock.ticker,
+      exchange: stock.exchange,
+      sector: stock.sector,
+    } : {})
+  })}
+  className="w-full bg-gray-800 rounded-lg px-3 py-2 text-white text-sm border border-gray-700 focus:outline-none focus:border-blue-500"
+  placeholder="Search company name or ticker..."
+/>
               </div>
               <div>
                 <label className="text-gray-400 text-xs block mb-1">Ticker *</label>

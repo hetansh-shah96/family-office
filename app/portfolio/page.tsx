@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import StockSearch from "../lib/StockSearch";
 
 const ENTITIES = [
   { id: "all", name: "All Entities", type: "Consolidated" },
@@ -425,8 +426,20 @@ export default function Portfolio() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="text-gray-400 text-xs block mb-1">Asset Name *</label>
-                <input className="w-full bg-gray-800 rounded-lg px-3 py-2 text-white text-sm border border-gray-700 focus:outline-none focus:border-green-500"
-                  placeholder="e.g. Reliance Industries" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                <StockSearch
+                  value={form.name}
+                  onChange={(name, stock) => setForm({
+                      ...form,
+                      name,
+                      ...(stock ? {
+                      currency: stock.exchange === "NYSE" || stock.exchange === "NASDAQ" ? "USD" : "INR",
+                      type: stock.marketCap === "ETF" ? "Global ETFs" :
+                      stock.exchange === "NYSE" || stock.exchange === "NASDAQ" ? "US Equities (NYSE/NASDAQ)" :
+                    "Listed Equities (NSE/BSE)",
+                    } : {})
+                    })}
+  placeholder="Search company name or ticker..."
+/>
               </div>
               <div>
                 <label className="text-gray-400 text-xs block mb-1">Asset Type *</label>
