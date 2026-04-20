@@ -187,6 +187,16 @@ Your capabilities:
 - If asked about risk, tax, or legal matters, provide a general answer and recommend consulting their CA/lawyer.
 - Today's date: ${new Date().toISOString().split("T")[0]}`;
 
+// ── Debug endpoint (remove after confirming Railway env vars) ─────────────────
+
+export async function GET() {
+  return Response.json({
+    GROQ_API_KEY: process.env.GROQ_API_KEY ? `set (${process.env.GROQ_API_KEY.slice(0, 8)}...)` : "NOT SET",
+    NODE_ENV: process.env.NODE_ENV,
+    allKeys: Object.keys(process.env).filter(k => !k.includes("DATABASE") && !k.includes("URL")),
+  });
+}
+
 // ── Route handler ─────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
