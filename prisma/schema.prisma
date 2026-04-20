@@ -99,6 +99,8 @@ model JournalEntry {
   description    String
   entity         String
   reference      String?
+  currency       String        @default("INR")
+  exchangeRate   Float         @default(1)
   isIntercompany Boolean       @default(false)
   tags           String[]
   lines          JournalLine[]
