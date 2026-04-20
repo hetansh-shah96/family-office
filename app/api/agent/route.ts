@@ -190,10 +190,14 @@ Your capabilities:
 // ── Debug endpoint (remove after confirming Railway env vars) ─────────────────
 
 export async function GET() {
+  const allKeys = Object.keys(process.env);
   return Response.json({
-    GROQ_API_KEY: process.env.GROQ_API_KEY ? `set (${process.env.GROQ_API_KEY.slice(0, 8)}...)` : "NOT SET",
+    GROQ_dot: process.env.GROQ_API_KEY ? `set(${process.env.GROQ_API_KEY.slice(0,8)})` : "MISSING",
+    GROQ_bracket: process.env["GROQ_API_KEY"] ? `set(${process.env["GROQ_API_KEY"].slice(0,8)})` : "MISSING",
+    DATABASE_URL: process.env.DATABASE_URL ? `set(${process.env.DATABASE_URL.slice(0,20)})` : "MISSING",
     NODE_ENV: process.env.NODE_ENV,
-    allKeys: Object.keys(process.env).filter(k => !k.includes("DATABASE") && !k.includes("URL")),
+    keysWithAPIorGROQ: allKeys.filter(k => k.includes("GROQ") || k.includes("API") || k.includes("KEY")),
+    totalEnvVars: allKeys.length,
   });
 }
 
