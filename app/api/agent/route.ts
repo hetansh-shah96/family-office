@@ -132,7 +132,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_portfolio_summary",
       description: "Returns total portfolio value in INR, asset count, and breakdown by asset type with percentages.",
-      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -140,7 +139,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_compliance_items",
       description: "Returns all pending and overdue compliance items with due dates, categories, and descriptions.",
-      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -148,7 +146,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_net_worth",
       description: "Returns total assets, total liabilities, and net worth in INR.",
-      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -156,7 +153,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_upcoming_bills",
       description: "Returns unpaid bills due within the next 30 days with amounts and due dates.",
-      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -164,7 +160,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_deals",
       description: "Returns active deal pipeline — name, company, stage, ticket size, expected return, and close date.",
-      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -172,7 +167,6 @@ const TOOLS: Groq.Chat.ChatCompletionTool[] = [
     function: {
       name: "get_family_members",
       description: "Returns family members with their LRS utilisation — used, remaining, and percentage of $250K limit.",
-      parameters: { type: "object", properties: {} },
     },
   },
 ];
